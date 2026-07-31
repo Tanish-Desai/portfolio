@@ -292,7 +292,7 @@ export default function ProjectsPage() {
                   initial={{ opacity: 0, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.95 }}
-                  transition={{ duration: 0.3, ease: [0.25, 0.4, 0.25, 1] }}
+                  transition={{ duration: 0.3, ease: [0.25, 0.4, 0.25, 1] as const }}
                   className={project.span || "md:col-span-1"}
                 >
                   <TiltCard className="h-full">
