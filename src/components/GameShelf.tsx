@@ -12,7 +12,7 @@ export function GameShelf() {
   return (
     <section className="game-shelf" aria-label="Featured games">
       <div className="deck game-deck" id="game-preview" {...deckProps}
-        role="group" aria-label="Games. Swipe or use the left and right arrow keys."
+        role="group" aria-label="Games. Tap, swipe or use the left and right arrow keys."
         aria-live="polite" aria-atomic="true">
         {games.map((game, i) => (
           <article key={game.id} className="cover scene" {...cardProps(i)}>
@@ -29,7 +29,7 @@ export function GameShelf() {
       </div>
       <div className="pair chooser">
         <h2>Choose a game</h2>
-        <span className="mono">Drag or swipe · {countLabel(index, games.length)}</span>
+        <span className="mono">Tap or swipe · {countLabel(index, games.length)}</span>
       </div>
       <div className="cartridges">
         {games.map((entry, i) => (

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type PointerEvent, type KeyboardEvent } from "react";
+import { useRef, useState, type PointerEvent, type KeyboardEvent, type MouseEvent } from "react";
 
 export function useCardDeck(count: number) {
   const wrap = (n: number) => (n + count) % count;
@@ -10,6 +10,7 @@ export function useCardDeck(count: number) {
   const gesture = useRef<{ pointer: number; start: number; last: number; time: number; velocity: number } | null>(null);
   const deck = useRef<HTMLDivElement>(null);
   const width = useRef(1);
+  const moved = useRef(false);
 
   function dismiss(step: number) {
     gesture.current = null;
@@ -28,6 +29,7 @@ export function useCardDeck(count: number) {
 
   function begin(event: PointerEvent<HTMLDivElement>) {
     if (!event.isPrimary || event.button !== 0) return;
+    moved.current = false;
     flight.current?.cancel();
     width.current = event.currentTarget.clientWidth;
     gesture.current = {
@@ -42,6 +44,7 @@ export function useCardDeck(count: number) {
     const held = gesture.current;
     if (!held || held.pointer !== event.pointerId) return;
     const distance = event.clientX - held.start;
+    if (Math.abs(distance) > 5) moved.current = true;
     if (!event.currentTarget.hasPointerCapture(event.pointerId)) {
       if (Math.abs(distance) < 5) return;
       event.currentTarget.setPointerCapture(event.pointerId);
@@ -76,6 +79,16 @@ export function useCardDeck(count: number) {
     onPointerMove: move,
     onPointerUp: release,
     onPointerCancel: release,
+    onClick(event: MouseEvent<HTMLDivElement>) {
+      // Browsers also emit a click after dragging. Consume it to avoid a second turn.
+      if (moved.current) {
+        moved.current = false;
+        event.preventDefault();
+        return;
+      }
+      if ((event.target as Element).closest("a, button")) return;
+      dismiss(1);
+    },
     onLostPointerCapture(event: PointerEvent<HTMLDivElement>) {
       if (!event.currentTarget.hasPointerCapture(event.pointerId)) release(event);
     },

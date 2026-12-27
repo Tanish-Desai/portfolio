@@ -16,12 +16,12 @@ export function ProjectDeck() {
       <section>
         <div className="pair heading">
           <h2>Selected projects</h2>
-          <span className="mono swipe-hint">Drag or swipe</span>
+          <span className="mono swipe-hint">Tap or swipe</span>
         </div>
         <div
           className="deck" id="selected-project" {...deckProps}
           aria-live="polite" aria-atomic="true"
-          role="group" aria-label="Selected projects. Swipe or use the left and right arrow keys."
+          role="group" aria-label="Selected projects. Tap, swipe or use the left and right arrow keys."
         >
           {featured.map(({ id, blurb }, i) => {
             const project = projects[id];
