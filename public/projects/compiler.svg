@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 164" color="#fbf7ed">
+<path d="M110 26 67 82 42 133M67 82l21 51M110 26l43 56-23 51m23-51 25 51" fill="none" stroke="#e2d7ae" stroke-width="2"></path>
+<g stroke-width="2" stroke="#ef7447" fill="#402e27"><circle cx="110" cy="26" r="16"></circle><circle cx="67" cy="82" r="15"></circle><circle cx="153" cy="82" r="15"></circle></g>
+<g fill="#f7eee1" font-size="20" font-family="monospace" text-anchor="middle"><text x="110" y="32">+</text><text x="67" y="90">×</text><text x="153" y="88">−</text><text x="42" y="148">x</text><text x="88" y="148">2</text><text x="130" y="148">y</text><text x="178" y="148">3</text></g>
+</svg>

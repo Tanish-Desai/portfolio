@@ -1,0 +1,79 @@
+.projects-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(18px, 5vw, 60px);
+  padding-block: clamp(26px, 3.6vw, 42px);
+}
+.stack-window {
+  --size: clamp(166px, 22vw, 226px);
+  --radius-reel: calc(var(--size) * .48);
+  --shell: light-dark(#f3f2ed, #373733);
+  flex: none;
+  width: var(--size);
+  aspect-ratio: 1;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  padding: 4px;
+  overflow: hidden;
+  border: 1px solid light-dark(#d9d8d2, #464640);
+  border-radius: 17%;
+  background: var(--shell);
+  box-shadow: inset 0 1px 1px #ffffff65, 0 3px 6px #19160a08;
+  user-select: none;
+}
+.stack-window::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 16%;
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--shell), transparent 21% 79%, var(--shell));
+  box-shadow: inset 0 1px 5px #16120b17;
+}
+.reel {
+  flex: 1;
+  position: relative;
+  cursor: grab;
+  touch-action: pan-x pinch-zoom;
+  overflow: hidden;
+  background: linear-gradient(180deg, #0000000d, #fff5 45% 55%, #0000000d), light-dark(#faf9f6,#dcdcd5);
+}
+.reel:first-child { border-radius: calc(var(--size) * .15) 0 0 calc(var(--size) * .15); }
+.reel:last-child { border-radius: 0 calc(var(--size) * .15) calc(var(--size) * .15) 0; }
+.reel + .reel { border-left: 1px solid #2f291417; }
+.reel:active { cursor: grabbing; }
+.reel:focus-visible { outline-offset: -4px; }
+.rotor {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--angle, 0deg));
+  will-change: transform;
+}
+.slot {
+  position: absolute;
+  inset: 32% 0;
+  display: grid;
+  place-items: center;
+  backface-visibility: hidden;
+  transform: rotateX(var(--face)) translateZ(var(--radius-reel));
+}
+.slot img {
+  width: 58%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  filter: saturate(.83);
+}
+@media (max-width: 710px) {
+  .stack-window { --size: clamp(132px, 26vw, 170px); }
+}
+@media (max-width: 525px) {
+  .projects-intro { display: grid; grid-template-columns: 1fr auto; gap: 15px; }
+  .projects-intro > div { display: contents; }
+  .projects-intro h1 { font-size: clamp(36px, 11vw, 54px); }
+  .projects-intro p { grid-column: 1 / -1; grid-row: 2; margin: 0; }
+  .stack-window { --size: clamp(116px, 34vw, 158px); }
+}
