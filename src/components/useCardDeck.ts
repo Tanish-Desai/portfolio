@@ -12,7 +12,7 @@ export function useCardDeck(count: number) {
   const width = useRef(1);
   const moved = useRef(false);
 
-  function dismiss(step: number) {
+  function dismiss(step: number, exitDirection = -Math.sign(step)) {
     gesture.current = null;
     flight.current?.cancel();
     const card = deck.current?.querySelector<HTMLElement>('[data-depth="0"]');
@@ -20,7 +20,7 @@ export function useCardDeck(count: number) {
       // Animate only the departing card. The new top card is interactive immediately.
       flight.current = card.animate([
         { transform: getComputedStyle(card).transform, opacity: 1, zIndex: 4, visibility: "visible" },
-        { transform: `translateX(${-Math.sign(step) * 112}%) rotate(${-Math.sign(step) * 13}deg)`, opacity: 0, zIndex: 4, visibility: "visible" },
+        { transform: `translateX(${exitDirection * 112}%) rotate(${exitDirection * 13}deg)`, opacity: 0, zIndex: 4, visibility: "visible" },
       ], { duration: 290, easing: "cubic-bezier(.25,.55,.4,1)" });
     }
     setIndex(i => wrap(i + step));
@@ -63,7 +63,7 @@ export function useCardDeck(count: number) {
     const flick = Math.abs(distance) > 24 && event.timeStamp - held.time < 85 &&
       held.velocity * Math.sign(distance) > 0.55;
     if (event.type === "pointerup" && (Math.abs(distance) > width.current * 0.23 || flick)) {
-      dismiss(distance < 0 ? 1 : -1);
+      dismiss(1, Math.sign(distance));
     } else {
       setDrag(0);
     }
@@ -74,7 +74,7 @@ export function useCardDeck(count: number) {
     ref: deck,
     tabIndex: 0,
     "data-dragging": !!drag,
-    "data-reveal": drag < 0 ? 1 : drag > 0 ? 2 : 0,
+    "data-reveal": drag ? 1 : 0,
     onPointerDown: begin,
     onPointerMove: move,
     onPointerUp: release,
@@ -96,7 +96,7 @@ export function useCardDeck(count: number) {
     onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
       if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
         event.preventDefault();
-        dismiss(event.key === "ArrowRight" ? 1 : -1);
+        dismiss(1, event.key === "ArrowRight" ? 1 : -1);
       }
     },
   };
